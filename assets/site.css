@@ -42,7 +42,7 @@ nav a[aria-current], nav a:hover, nav a[aria-current] span, .instagram:hover { c
 nav a[aria-current]::after { content: ""; position: absolute; height: 3px; background: var(--pale); inset: auto 0 0 }
 .instagram { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; border-left: 1px solid #ffffff3d; padding-left: clamp(1.5rem, 3vw, 3.25rem) }
 
-/* The skyline is anchored to the full window. The glider stays with the page text. */
+/* Keep the tower visible between the intro and the photo. */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   background: linear-gradient(107deg, #102b4a 3%, #142f51dd 26%, #19274738 68%, transparent 86%),
@@ -58,16 +58,59 @@ nav a[aria-current]::after { content: ""; position: absolute; height: 3px; backg
     radial-gradient(1px 1px at 66% 12%, #ffffff99 90%, transparent),
     radial-gradient(1.7px 1.7px at 44% 38%, #ffffff7a 80%, transparent);
 }
-.hero::after { top: auto; height: 31%; background: url(seoul.svg) bottom center / 100% 100% no-repeat }
-.sky { position: relative; min-height: 30rem; display: flex; align-items: center; padding: clamp(3.7rem, 6vw, 6.35rem) 0 clamp(6.5rem, 10vw, 10.3rem) }
-.intro { width: 48%; position: relative; z-index: 1 }
+.hero::after { top: auto; height: 27%; background: url(seoul.svg) bottom right / 133% 100% no-repeat }
+.sky {
+  display: grid; grid-template-columns: minmax(0, 19fr) minmax(0, 21fr);
+  align-items: center; gap: clamp(1.5rem, 3.8vw, 3.7rem);
+  padding: clamp(2.5rem, 4.2vw, 4.25rem) 0 clamp(5rem, 7vw, 7.25rem)
+}
+.since {
+  display: flex; align-items: center; gap: .8rem; margin-bottom: .85rem;
+  font-size: 1rem; line-height: 1.3; font-weight: 650; letter-spacing: .095em; color: #ffce9e
+}
+.since::before { content: ""; width: 2.65rem; height: 2px; background: currentColor }
 .eyebrow { font-size: clamp(.95rem, 1.35vw, 1.13rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.6; color: #a2dcff }
 .eyebrow span, .affiliation span { display: inline-block; max-width: 100% }
 .affiliation { color: #c9e6fa; font-size: clamp(.875rem, 1.16vw, 1rem); line-height: 1.45; margin-top: .22rem }
 h1 { font-size: clamp(3.2rem, 5.45vw, 4.9rem); letter-spacing: -.065em; line-height: 1.18; font-weight: 800 }
 .intro h1 { margin-block: 1.1rem }
 .motto { color: #ecf5ff; font-size: clamp(1.05rem, 1.56vw, 1.35rem); line-height: 1.45 }
-.flight { width: 62%; max-width: none; position: absolute; top: 44%; right: -4%; transform: translateY(-50%); z-index: 0; pointer-events: none }
+.gallery {
+  margin: 0; container-type: inline-size; background: var(--navy); overflow: hidden;
+  border-radius: 1rem; box-shadow: 0 0 0 1px #ffffff47, 0 1.3rem 3.2rem #08162c4d
+}
+.gallery [hidden] { display: none }
+.gallery-photos img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: center top }
+.gallery-photos img:first-child { object-position: center 15% }
+.photo-strip { display: flex; gap: clamp(.26rem, 1.6cqi, .64rem); padding: .8rem .95rem 0 }
+.photo-strip button {
+  cursor: pointer; flex: 1; min-width: 0; border: 2px solid transparent; border-radius: .38rem;
+  padding: 0; background: none; overflow: hidden; opacity: .72
+}
+.photo-strip button:hover, .photo-strip button:focus-visible, .photo-strip button[aria-pressed="true"] { opacity: 1 }
+.photo-strip button[aria-pressed="true"] { border-color: #ffce9e }
+.photo-strip img { width: 100%; height: clamp(2.65rem, 10.2cqi, 3.8rem); object-fit: cover; object-position: center 25% }
+.photo-strip button:focus-visible { outline-offset: 1px }
+.photo-credit { display: block; margin-top: 1.2rem; color: var(--sub); line-height: 1.7 }
+.photo-credit a { color: var(--blue); text-underline-offset: .2em; text-decoration: underline }
+.gallery figcaption { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .95rem 1.25rem }
+.gallery-captions { font-size: 1.04rem; line-height: 1.4; font-weight: 650 }
+.gallery-captions span { display: block; margin-top: .15rem; color: #bcd4ec; font-size: .92rem; font-weight: 400 }
+.gallery-controls { display: flex; align-items: center; gap: .5rem; flex-shrink: 0 }
+.gallery-count { color: #c9e6fa; font-size: .9rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; margin-right: .7rem }
+.gallery-controls button {
+  background: transparent; color: white; cursor: pointer; padding: 0; border: 1px solid #8faac7;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%
+}
+.gallery-controls button:is(:hover,:focus-visible) { background: #d9eeff; border-color: #d9eeff; color: var(--navy) }
+.gallery-controls button:active { background: var(--pale) }
+@container (max-width: 25rem) {
+  .gallery figcaption { padding: .78rem .8rem; gap: .45rem }
+  .gallery-captions { font-size: .93rem }
+  .gallery-captions span { font-size: .845rem }
+  .gallery-count { display: none }
+  .gallery-controls { gap: .32rem }
+}
 .button {
   background: #f5fbff; color: #102d4b; font-size: 1rem; padding: .86rem 1.38rem;
   border-radius: .5rem; display: inline-flex; align-items: baseline; gap: .8rem;
@@ -173,8 +216,6 @@ footer { background: var(--navy); color: white; padding: 3.1rem 0 }
   .mast-content { gap: 1.75rem }
   nav { gap: 2.3vw }
   .instagram { padding-left: 1.75rem }
-  .sky { min-height: 27rem }
-  .flight { width: 59%; top: 45% }
   .eyebrow { font-size: .9rem }
   .intro h1 { font-size: 5.65vw }
   .split { gap: 5%; grid-template-columns: 33fr 62fr }
@@ -192,12 +233,10 @@ footer { background: var(--navy); color: white; padding: 3.1rem 0 }
   nav { grid-column: 1/-1; grid-row: 2; justify-content: space-between; margin-left: 0; gap: .2rem }
   nav a { font-size: .9rem; padding: .25rem 0 .65rem; min-width: 2.6rem }
   nav span { font-size: .8125rem }
-  .sky { padding: 2.75rem 0 5.9rem; min-height: 0 }
+  .sky { padding: 2.75rem 0 5.9rem }
   .intro h1 { font-size: 6vw }
-  .intro { width: 51% }
   .motto { font-size: 1rem }
   .motto br { display: none }
-  .flight { right: -6%; width: 58% }
   .highlights-inner { padding-block: 1.65rem }
   .highlights a:first-child { padding-right: 1rem }
   .stories, .split, .report { grid-template-columns: 1fr; gap: 2.25rem }
@@ -212,16 +251,17 @@ footer { background: var(--navy); color: white; padding: 3.1rem 0 }
   .report img { max-width: 36rem; margin-inline: auto }
   dl div { grid-template-columns: 23% 1fr }
 }
-@media(max-width: 37.5rem) {
-  .sky { display: block; padding: 2.4rem 0 9vw }
+@media(max-width: 44rem) {
+  .sky { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1.85rem 0 clamp(4.75rem, 18vw, 7.5rem) }
   .hero { background: linear-gradient(159deg,#0f2948 9%,#203d64 47%,#746a89 78%,#f6ad80) }
-  .hero::after { height: 17%; background-size: 138% 100%; background-position: 77% bottom }
-  .intro { width: 100% }
+  .hero::after { height: clamp(4.75rem, 18vw, 7.5rem); background-size: 138% 100%; background-position: 77% bottom }
+  .since { font-size: .92rem; margin-bottom: .6rem }
   .intro h1 { font-size: clamp(2.55rem,10vw,3.45rem); margin: .8rem 0 .9rem }
   .intro .eyebrow { font-size: .895rem }
   .motto { max-width: 22rem }
   .motto br { display: block }
-  .flight { display: block; position: static; transform: none; width: 94%; margin: .35rem -3% 0 auto }
+}
+@media(max-width: 37.5rem) {
   .button { margin-top: 1.3rem; padding: .8rem 1.02rem; font-size: .94rem }
   .highlights-inner { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 1.6rem }
   .highlights a { gap: .28rem }
@@ -250,7 +290,6 @@ footer { background: var(--navy); color: white; padding: 3.1rem 0 }
   nav a { font-size: .85rem }
   nav span { font-size: .785rem }
   .motto br { display: none }
-  .flight { margin-top: .7rem }
   .label span, .archive h3 span { font-size: .875rem }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -262,8 +301,10 @@ footer { background: var(--navy); color: white; padding: 3.1rem 0 }
   .mast, .instagram, .highlights, .button, .channels, .journal-end { display: none }
   .hero, .join, footer { color: #112d4b; background: transparent }
   .hero::after, .hero::before { display: none }
-  .sky { padding: 1rem 0; min-height: 0 }
-  .eyebrow, .affiliation, .motto, .join h2 span, .join dd span, dt span, .join .translation, .foot p, .foot .brand { color: var(--ink) }
+  .sky { padding: 1rem 0 }
+  .gallery { background: transparent; box-shadow: none }
+  .gallery-controls, .photo-strip { display: none }
+  .since, .gallery-captions span, .eyebrow, .affiliation, .motto, .join h2 span, .join dd span, dt span, .join .translation, .foot p, .foot .brand { color: var(--ink) }
   .chapter-note { position: static }
   .report, .story, details, .leader { break-inside: avoid }
 }
