@@ -150,6 +150,20 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); font-weight: 720; line-height: 1.4
 .story p[lang="en"] { color: var(--sub); margin-top: .1rem; margin-bottom: .7rem; font-size: 1rem }
 .story p:last-child { font-size: 1.04rem; line-height: 1.76; color: #314f6a }
 
+/* Awards */
+.awards { border-top: 1px solid var(--line) }
+.awards-heading { display: flex; gap: 1.2rem; align-items: center }
+.awards .awards-heading h2 { margin: 0 }
+.awards-heading svg { flex: none }
+.awards h3 { margin-top: .8rem; text-wrap: balance }
+.award-en { font-size: 1.06rem; line-height: 1.5; color: var(--sub); margin: .4rem 0 1.25rem }
+.awards .label span { display: inline-block }
+@media(max-width: 48rem) {
+  .awards-heading svg { width: 2.75rem }
+  .awards-heading { gap: .85rem }
+  .awards.split { gap: 1.5rem }
+}
+
 /* Archive and leadership */
 .history { background: var(--mist) }
 .split { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 57fr); gap: 8%; align-items: start }
@@ -287,7 +301,8 @@ footer { background: var(--navy); color: white; padding: 3.1rem 0 }
   .foot p { font-size: .875rem }
 }
 @media(max-width: 24rem) {
-  nav a { font-size: .85rem }
+  nav { margin-inline: -.5rem }
+  nav a { min-width: 0; font-size: .85rem }
   nav span { font-size: .785rem }
   .motto br { display: none }
   .label span, .archive h3 span { font-size: .875rem }
